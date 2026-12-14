@@ -22,13 +22,25 @@ class Tidefin {
     else this.ptr=((x&63)<<8)+this.latch;
     this.latch=null;
    }});
+  // z80js 0.9.4 swaps the operands of DD 77, breaking both enemy slots.
+  this.cpu.ld__ix_d__a=function(){
+   this.tStates+=5;
+   const offset=(this.read8(this.pc++)<<24)>>24;
+   this.write8((this.r1.ix+offset)&65535,this.r1.a)
+  };
+  this.bursts=[];
   this.cpu.pc=m[16386]+256*m[16387];
   this.step();this.step();
  }
  step(key=0,fire=false){
   const c=this.cpu,r=c.r1,m=this.mem;
+  this.bursts=this.bursts.filter(b=>++b.age<12);
   for(let n=0;n<100000;n++){
    const pc=c.pc;
+   // v0.5 confirmed shot hit, before the cartridge reuses the slot.
+   if(pc===0x41a3){
+    this.bursts.push({x:m[r.ix]*8,y:m[r.ix+1]*8+4,age:0})
+   }
    if(pc===0x433d){c.pc++;continue} // HALT at vertical blank
    if(pc===0x4363){c.pc=c.doPop();return m[0xc000]} // completed flip
    if(pc<256){
@@ -56,7 +68,15 @@ class Tidefin {
    for(let j=0;j<16;j++)for(let i=0;i<16;i++)
     if(v[base+(i>=8?16:0)+j]&(128>>(i&7)))p[(y+j)*256+x+i]=color
   }
-  ctx.putImageData(new ImageData(this.frame,256,192),0,0)
+  ctx.putImageData(new ImageData(this.frame,256,192),0,0);
+  for(const {x,y,age} of this.bursts){
+   const radius=4+age*1.6,size=age<4?4:age<8?3:2;
+   ctx.fillStyle=age<3?'#fff':age<8?'#ffe26c':'#ff8978';
+   for(let i=0;i<8;i++){
+    const angle=i*Math.PI/4;
+    ctx.fillRect(Math.round(x+radius*Math.cos(angle))-1,Math.round(y+radius*Math.sin(angle))-1,size,size)
+   }
+  }
  }
 }
 globalThis.Tidefin=Tidefin;

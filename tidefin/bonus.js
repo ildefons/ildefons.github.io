@@ -22,7 +22,7 @@
  try{if(localStorage.getItem(key)==='won')unlock()}catch{}
  function script(name){
   return new Promise((ok,fail)=>{
-   const el=document.createElement('script');el.src='tidefin/'+name+'.js';
+   const el=document.createElement('script');el.src='tidefin/'+name+'.js?v=051';
    el.onload=ok;el.onerror=fail;document.head.append(el)
   })
  }
