@@ -1,28 +1,147 @@
-<!DOCTYPE html>
-<html>
-	<head>
-		<title>Ildefons Magrans de Abril, Hello World</title>
-	</head>
-	<body>
-		<nav>
-    		<ul>
-        		<li><a href="/">Home</a></li>
-	        	<li><a href="/about">About</a></li>
-        		<li><a href="/cv">CV</a></li>
-        		<li><a href="/blog">Blog</a></li>
-    		</ul>
-		</nav>
-		<div class="container">
-    		<div class="blurb">
-        		<h1>Hi there, I'm Ilde!</h1>
-				<p>This is a test page <em>I will do a better one later</em> Don't trust me. <a href="/about">Read more about my life...</a></p>
-    		</div><!-- /.blurb -->
-		</div><!-- /.container -->
-		<footer>
-    		<ul>
-        		<li><a href="mailto:ildefons.magrans@gmail.com">email</a></li>
-        		<li><a href="https://github.com/ildefons">github.com/ildefons</a></li>
-			</ul>
-		</footer>
-	</body>
-</html>
+<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Ildefons Magrans de Abril, PhD. Research in machine learning, distributed systems and collective intelligence. Experience, publications and downloadable CV.">
+<link rel="canonical" href="https://ildefons.github.io/">
+<title>Ildefons Magrans de Abril · Curriculum vitae</title>
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;color:#233649;background:#e6ebef;font:11pt/1.39 Lato,Arial,sans-serif}
+article{position:relative;background:white;margin:18px auto;padding:15mm 17mm 17mm;max-width:210mm;min-height:297mm;break-after:page}
+article:last-child{break-after:auto}header,footer,.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+header,footer{font:bold 9pt Lato,Arial,sans-serif;letter-spacing:1.35px;text-transform:uppercase;color:#136861}
+header{border-top:3px solid #126960;padding-top:10px}footer{position:absolute;bottom:10mm;left:17mm;right:17mm;color:#526678;border-top:1px solid #b6c8cb;padding-top:9px;font-size:8pt}
+h1,h2,h3,p{margin:0}h1,h2{font:normal 27pt/1.08 Georgia,'Liberation Serif',serif;color:#102f47;margin:19px 0 14px;letter-spacing:-.65px}
+h1{font-size:35pt;margin-bottom:6px}h3{font-size:11.9pt;line-height:1.25;color:#11334a}a{color:#00685f;text-decoration:underline;text-decoration-thickness:.7px;text-underline-offset:2px}
+h4{margin:19px 0 8px;color:#10675f;font-size:10pt;letter-spacing:1.1px;text-transform:uppercase;border-bottom:1px solid #b8cdca;padding-bottom:5px}
+p{margin-top:5px}time{font-size:10pt;font-weight:bold;white-space:nowrap;color:#10675f}.job{margin:0 0 15px}
+.meta{font-size:10.4pt;color:#476174;margin-top:3px;font-weight:bold}.tag{font-size:13.6pt;color:#126960;font-weight:bold}
+.links{display:flex;flex-wrap:wrap;gap:6px 17px;font-size:10.5pt;margin:9px 0 16px}.intro{font-size:12pt;line-height:1.42}
+b,strong{color:#11334a}.item{margin:8px 0}.item b{margin-right:5px}.pub{margin:12px 0;display:grid;grid-template-columns:46px auto;font-size:10.4pt;line-height:1.32}
+.pub a,.pub strong{color:#13384f;font-size:11.2pt;font-weight:bold;text-decoration-color:#6eaaa4}.pub time{padding-top:2px}.authors{margin-top:3px}.venue{color:#17665e}.nav{font-size:10pt;display:flex;flex-wrap:wrap;gap:6px 18px}
+@media print{#p3,#p4{font-size:10.7pt;line-height:1.35} #p4 .item{margin:7px 0} body{background:white}article{margin:0;height:297mm;width:210mm}*{-webkit-print-color-adjust:exact}}
+@media screen and (max-width:740px){article{padding:18px;margin:0;min-height:0}footer{display:none}.row,header{flex-wrap:wrap;gap:4px}h1{font-size:27pt}h2{font-size:23pt}body{font-size:12pt}.pub{grid-template-columns:1fr;font-size:11.5pt}.links{overflow-wrap:anywhere}}
+
+nav{display:none}
+@media screen{
+html{scroll-padding-top:80px}
+body{background:#f8faf9;font:16px/1.53 Lato,Arial,sans-serif}
+article{min-height:0;margin:0 auto;background:transparent;padding:28px 28px 16px;max-width:880px}
+header{border-top:1px solid #b6c8cb}
+footer,.nav{display:none}
+#p1 header{border:none}
+#p1 h4:last-of-type{display:none}
+h1{font-size:clamp(34px,5.3vw,53px)}h2{font-size:clamp(28px,4vw,36px)}h3{font-size:18px}h4{margin-top:27px}
+.links{margin:14px 0 25px;gap:8px 18px;font-size:15px}
+.intro{font-size:17px;line-height:1.55}
+.job,.pub,.item{margin:16px 0}.pub,.meta,time{font-size:15px}.pub a,.pub strong{font-size:16px}
+nav{display:block;position:sticky;top:0;z-index:10;background:#102f47}
+nav div{max-width:880px;padding:12px 28px;margin:auto;display:flex;align-items:center;gap:22px}
+nav a{font-size:14px;color:#fff;text-decoration:none}
+nav a:hover,a:focus-visible{text-decoration:underline}
+nav a:last-child{margin-left:auto;background:#b8efe1;color:#102f47;padding:8px 14px;border-radius:4px;font-weight:bold}
+#p6{padding-bottom:64px}
+}
+@media screen and (max-width:650px){
+nav div{gap:14px;padding:10px 14px}nav a{font-size:13px}nav a:last-child{padding:7px 9px}nav a:nth-child(3){display:none}
+article{padding:18px}.row{display:block}.tag{font-size:17px}.pub{display:block}
+}
+@media screen and (max-width:450px){nav a:nth-child(2){display:none}}
+@media screen and (max-width:345px){nav div{gap:8px}nav a{font-size:12px}}
+</style><body>
+<nav aria-label="CV sections"><div><a href="#p1">Profile</a><a href="#p2">Experience</a><a href="#p4">Teaching &amp; awards</a><a href="#p5">Publications</a><a download href="Ildefons_Magrans_de_Abril_CV.pdf">Download CV (PDF)</a></div></nav>
+<article id="p1"><header><span>Curriculum vitae</span><span>Girona, Spain &nbsp; / &nbsp; December 2026</span></header><footer><span>Ildefons Magrans de Abril &nbsp; / &nbsp; December 2026</span><span>01 &nbsp; / &nbsp; 06</span></footer><div class="content">
+<h1>Ildefons Magrans de Abril, PhD</h1><div class="tag">Machine learning, distributed systems and collective intelligence</div>
+<div class="links"><a href="mailto:ildefons.magrans@gmail.com">ildefons.magrans@gmail.com</a><a href="https://www.linkedin.com/in/ildefons/">LinkedIn</a><a href="https://scholar.google.com/citations?user=VtUn5EkAAAAJ">Google Scholar</a><a href="https://github.com/ildefons">GitHub</a><a href="https://www.kaggle.com/ildefons">Kaggle</a><a href="https://orcid.org/0000-0002-1815-5372">ORCID</a></div>
+<p class="intro">I study how learning systems make decisions with limited information. At Universitat Politècnica de Catalunya (UPC), I develop methods for choosing which computing services to test when evaluating every option would cost too much.</p>
+<p class="intro">My background is in computer science and electronic engineering. I have led software integration at CERN, developed machine learning methods for related prediction tasks and studied how groups of agents learn and coordinate.</p>
+<h4>Selected contributions</h4>
+<p class="item"><b>Distributed control at CERN.</b> Designed the supervisory software architecture for the CMS Level-1 Trigger at the Large Hadron Collider. Led the team that integrated 11 subsystems developed across research institutes. Received the 2008 CMS Engineering PhD Thesis Award.</p>
+<p class="item"><b>Predictive modelling.</b> Won the Kaggle Algorithmic Trading Challenge against a field of 109 teams by forecasting bid and ask prices after liquidity shocks. Reached Kaggle Competitions Master, ranked 13th worldwide at my peak and earned three gold medals.</p>
+<p class="item"><b>Machine learning software.</b> Co-developed MT-ExtraTrees, a method for sharing information across related classification and regression tasks, and co-authored the extraTrees R package.</p>
+<p class="item"><b>Collective behaviour.</b> Studied how local timing decisions produce network-wide patterns and how groups of agents balance the discovery of new knowledge with retaining what they learn.</p>
+<h4>Current research</h4>
+<p>In reservoir computing, I investigate how the distribution of network connections affects which past inputs a recurrent system can recover. In distributed computing, I test when sharing evidence across operating conditions improves the choice of a service.</p>
+<h4>Education  ·  Universitat Autònoma de Barcelona</h4>
+<p class="item"><b>2008 &nbsp; PhD in Electronic Engineering.</b> <br>Thesis &nbsp; <a href="https://repository.cern/records/caqk0-56921">The CMS Trigger Supervisor: Control and Hardware Monitoring System of the CMS Level-1 Trigger at CERN</a></p>
+<p class="item"><b>2001 &nbsp; Electronic Engineering.</b> Engineering degree at master’s level.</p>
+<p class="item"><b>1998 &nbsp; Computer Science Engineering.</b> Engineering degree at master’s level.</p>
+<h4>In this CV</h4>
+<div class="nav"><a href="#p2">2–3 &nbsp; Experience</a><a href="#p3">3 &nbsp; Technical skills</a><a href="#p4">4 &nbsp; Teaching, grants and awards</a><a href="#p5">5–6 &nbsp; Publications</a></div>
+</div></article>
+<article id="p2"><header><span>Ildefons Magrans de Abril</span><span>Experience &nbsp; / &nbsp; 2015–present</span></header><footer><span>Ildefons Magrans de Abril &nbsp; / &nbsp; December 2026</span><span>02 &nbsp; / &nbsp; 06</span></footer><div class="content">
+<h2>Research and professional experience</h2>
+<section class="job"><div class="row"><h3>Universitat Politècnica de Catalunya</h3><time>Jul 2026–present</time></div><div class="meta">Researcher, PRAISE project · Barcelona, Spain</div><p>Develop Bayesian methods for selecting the next experiment when a fixed budget limits how many combinations of methods and operating conditions can be tested. Compare selection strategies through simulation and replay of benchmark data. Examine how assumptions about shared conditions affect the final choice of computing service.</p></section>
+<section class="job"><div class="row"><h3>Universitat Pompeu Fabra</h3><time>2025–Jun 2026</time></div><div class="meta">Postdoctoral Researcher · Barcelona, Spain</div><p>Co-developed <a href="https://github.com/ildefons/aicon">AICon</a>, an open-source Python framework built on YAFS for simulating agents that manage cloud and edge services. Studied how services respond to disruptions. Developed Composable Autonomic Offerings, a way to describe how services fit together, which performance objectives they must meet and how reliably they can operate.</p></section>
+<section class="job"><div class="row"><h3>Independent consulting</h3><time>2022–2025</time></div><div class="meta">Senior Data Scientist and AI Consultant · Spain</div><p>Built an NFT rarity score and valuation model, recommendation systems and tools for portfolio selection and multi-objective optimisation. Led <a href="https://github.com/ildefons/motokolearn">Motokolearn</a>, a DFINITY Foundation project exploring how to train and run small and medium-sized machine learning models on the Internet Computer blockchain.</p></section>
+<section class="job"><div class="row"><h3>The University of Tokyo</h3><time>2020–2022</time></div><div class="meta">Project Assistant Professor, Yasuo Kuniyoshi Laboratory · Tokyo, Japan</div><p>Implemented a PyTorch model of how emotions may influence behaviour under the somatic marker hypothesis. Studied how preferences for fairness and altruism shape cooperation in repeated decisions. Led a six-month research collaboration funded by a startup partner.</p></section>
+<section class="job"><div class="row"><h3>Allen Institute for Brain Science</h3><time>2018–2020</time></div><div class="meta">Scientist II · Seattle, United States</div><p>Proposed using the Allen Brain Observatory to study how mice transfer learning between tasks. Built computational models of rapid adaptation and explored how the prospect of gaining information motivates an agent to explore.</p></section>
+<section class="job"><div class="row"><h3>Araya Brain Imaging</h3><time>2017–2018</time></div><div class="meta">Senior Researcher · Tokyo, Japan</div><p>Developed and published reinforcement learning methods that use curiosity and the agent’s ability to influence future states as rewards for exploration.</p></section>
+<section class="job"><div class="row"><h3>Okinawa Institute of Science and Technology</h3><time>2015–2016</time></div><div class="meta">Staff Scientist, Computational Neuroscience Unit · Okinawa, Japan</div><p>Developed Bayesian methods to infer unobserved neurons and common inputs from neural recordings. Co-authored a review of the mathematical foundations and limitations of connectivity inference.</p></section>
+</div></article>
+<article id="p3"><header><span>Ildefons Magrans de Abril</span><span>Experience &nbsp; / &nbsp; 2002–2014</span></header><footer><span>Ildefons Magrans de Abril &nbsp; / &nbsp; December 2026</span><span>03 &nbsp; / &nbsp; 06</span></footer><div class="content">
+<h2>Earlier research and engineering roles</h2>
+<section class="job"><div class="row"><h3>Vrije Universiteit Brussel</h3><time>2013–2014</time></div><div class="meta">Postdoctoral Fellow, Artificial Intelligence Lab · Brussels, Belgium</div><p>Built a multi-agent simulation of a smart grid in Repast and a dashboard to group customers by electricity consumption and generation. Co-authored NRGcoin, a proposal for rewarding local producers and consumers for balancing renewable electricity supply and demand.</p></section>
+<section class="job"><div class="row"><h3>Tokyo Institute of Technology</h3><time>2012–2013</time></div><div class="meta">Postdoctoral Fellow, Sugiyama Laboratory · Tokyo, Japan</div><p>Co-developed MT-ExtraTrees and contributed to the <a href="https://rdrr.io/cran/extraTrees/">extraTrees R package</a>. Built models to recognise activities from accelerometer time series and to rank patients using historical records and surveys.</p></section>
+<section class="job"><div class="row"><h3>Icelandic Institute for Intelligent Machines</h3><time>2011</time></div><div class="meta">Research Scientist · Reykjavík, Iceland</div><p>Modelled a network of bank lending relationships and evaluated simulation frameworks for agent-based models. Built classifiers and time-series models, including work on turn-taking in dialogue.</p></section>
+<section class="job"><div class="row"><h3>SAP Labs</h3><time>2010–2011</time></div><div class="meta">Researcher · Belfast, United Kingdom</div><p>Built a service quality monitor for enterprise software, an event-processing application using Esper and a reasoning tool using Protégé. Contributed to an EU research proposal and a successful CeBIT demonstrator proposal.</p></section>
+<section class="job"><div class="row"><h3>CERN</h3><time>2002–2009</time></div><div class="meta">Technical Lead, Project Coordinator and Software Engineer · Geneva, Switzerland</div><p>Designed the control and monitoring architecture for the CMS Level-1 Trigger and built the C++ prototype. Led engineers and students through integration and operation. Developed a common XML model and an extensible interpreter to configure, control and test data acquisition hardware across the experiment.</p></section>
+<h4>Technical expertise</h4>
+<p class="item"><b>Programming and infrastructure.</b> Python, C++, Java, R, AWS EC2, SageMaker, serverless applications, cloud and edge systems, hardware monitoring and data acquisition.</p>
+<p class="item"><b>Machine learning.</b> PyTorch, TensorFlow, scikit-learn, XGBoost, tree ensembles, feature selection, multi-task learning, time-series forecasting and reinforcement learning.</p>
+<p class="item"><b>Inference and optimisation.</b> Bayesian modelling, active inference, multi-armed bandits, sequential experimental design, genetic algorithms and multi-objective optimisation.</p>
+<p class="item"><b>Simulation.</b> Discrete-event and agent-based modelling with SimPy, YAFS and Repast.</p>
+<h4>Languages</h4>
+<p>Spanish (native), Catalan (native or near-native), English (professional working proficiency) and Japanese (basic).</p>
+</div></article>
+<article id="p4"><header><span>Ildefons Magrans de Abril</span><span>Teaching &amp; recognition</span></header><footer><span>Ildefons Magrans de Abril &nbsp; / &nbsp; December 2026</span><span>04 &nbsp; / &nbsp; 06</span></footer><div class="content">
+<h2>Teaching, supervision and service</h2>
+<h4>Teaching and graduate supervision</h4>
+<p class="item"><b>Universitat Pompeu Fabra.</b> I co-supervise doctoral research on combining simulation and data-driven performance prediction for multi-objective workflow optimisation across cloud and edge systems. Taught laboratory and seminar sessions in Computer Organization Methods during my postdoctoral appointment.</p>
+<p class="item"><b>The University of Tokyo.</b> Mentored master’s and doctoral students working on neural networks, reinforcement learning and computational models of behaviour.</p>
+<p class="item"><b>Allen Institute for Brain Science.</b> Designed and supervised a summer research project on neural mechanisms that guide information acquisition in mice.</p>
+<p class="item"><b>Vrije Universiteit Brussel.</b> Developed thesis proposals on smart-grid simulation and predictive modelling, and organised academic prediction challenges.</p>
+<p class="item"><b>TU Wien and CERN.</b> Co-supervised two master’s theses on the CMS experiment. P. Glaser studied integration of the Global Trigger in 2007. M. Winkler evaluated the Trigger Supervisor control panel infrastructure for the Global Trigger in 2008.</p>
+<h4>Programme committees</h4>
+<p class="item"><b>2026</b> IEEE International Conference on Distributed Computing Systems Workshops (ICDCS Workshops).</p>
+<p class="item"><b>2025</b> 23rd International Conference on Service-Oriented Computing (ICSOC).</p>
+<h4>Grants and funded projects</h4>
+<p class="item"><b>2023 &nbsp; DFINITY Foundation · US$5,000.</b> Led development of Motokolearn for training and running machine learning models on decentralised infrastructure.</p>
+<p class="item"><b>2018 &nbsp; Allen Institute · approximately US$10,000.</b> Secured competitive summer research funding to host and supervise a student project.</p>
+<p class="item"><b>2005 &nbsp; IEEE NSS-MIC.</b> Trainee grant for the Nuclear Science Symposium and Medical Imaging Conference.</p>
+<p class="item"><b>2002 &nbsp; Spanish Ministry of Science and Technology.</b> Two-year grant to work at CERN.</p>
+<h4>Awards and competitions</h4>
+<p class="item"><b>2014 &nbsp; Neural Connectomics Challenge.</b> Second of 144 teams in the ECML challenge to reconstruct neural networks from activity data.</p>
+<p class="item"><b>2013 &nbsp; Kaggle Event Recommendation Challenge.</b> Second of 225 teams.</p>
+<p class="item"><b>2012 &nbsp; Private Kaggle competition.</b> Sixth place and prize winner.</p>
+<p class="item"><b>2011 &nbsp; CMCRC Quantitative Modeling Award.</b> First of 109 teams in the Kaggle Algorithmic Trading Challenge. Used random forests and feature selection in R. <a href="https://medium.com/kaggle-blog/meet-the-winner-of-the-algo-trading-challenge-an-interview-with-ildefons-magrans-417d6a68c271">Winner interview</a></p>
+<p class="item"><b>2008 &nbsp; CERN/CMS Engineering PhD Thesis Award.</b> Recognised for engineering contributions to the CMS experiment at the Large Hadron Collider.</p>
+</div></article>
+<article id="p5"><header><span>Ildefons Magrans de Abril</span><span>Selected publications &nbsp; / &nbsp; 1 of 2</span></header><footer><span>Ildefons Magrans de Abril &nbsp; / &nbsp; December 2026</span><span>05 &nbsp; / &nbsp; 06</span></footer><div class="content">
+<h2>Distributed systems and collective behaviour</h2>
+<p>For the wider publication record, including large collaborations, see <a href="https://scholar.google.com/citations?user=VtUn5EkAAAAJ">Google Scholar</a>.</p>
+<h4>Journal articles</h4>
+<section class="pub"><time>2026</time><div><a href="https://doi.org/10.1093/comnet/cnag033">Structural Selection of Phase Regimes in Locally Timed Networks</a><div class="authors">I. Magrans de Abril</div><div class="venue">Journal of Complex Networks 14(5), cnag033</div></div></section>
+<section class="pub"><time>2026</time><div><a href="https://doi.org/10.1109/JSAS.2026.3716613">Large-Scale Sensor Systems for Sentient Environments: Emerging Research Directions</a><div class="authors">B. Sedlak, V. Casamayor Pujol, N. H. Motlagh, R. Morabito, F. Wilhelmi, I. Magrans de Abril, I. Murturi, B. Bellalta, P. K. Donta and S. Dustdar</div><div class="venue">IEEE Journal of Selected Areas in Sensors 3, 323–337</div></div></section>
+<section class="pub"><time>2026</time><div><a href="https://doi.org/10.1109/MIC.2026.3662064">Service Orchestration in the Computing Continuum: Structural Challenges and Vision</a><div class="authors">B. Sedlak, V. Casamayor-Pujol, I. Magrans de Abril, P. K. Donta, A. N. Toosi and S. Dustdar</div><div class="venue">IEEE Internet Computing 30(2), 88–98</div></div></section>
+<section class="pub"><time>2025</time><div><a href="https://doi.org/10.1109/MIC.2025.3645964">AICon: Agentic Intelligence for the Computing Continuum</a><div class="authors">I. Magrans de Abril, N.-M. Rouska, V. Casamayor-Pujol and S. Dustdar</div><div class="venue">IEEE Internet Computing 29(6), 53–62</div></div></section>
+<section class="pub"><time>2025</time><div><a href="https://doi.org/10.1109/MIC.2025.3597479">Equilibrium-Driven Antifragility in Computing Continuum Systems</a><div class="authors">N.-M. Rouska, V. Casamayor-Pujol, I. Magrans de Abril and S. Dustdar</div><div class="venue">IEEE Internet Computing 29(5), 55–64</div></div></section>
+<h4>Conference papers and presentations</h4>
+<section class="pub"><time>2026</time><div><strong>A Multiplicative Innovation–Retention Balance Governs Epistemic Depth in Bounded Multi-Agent Systems</strong><div class="authors">I. Magrans de Abril, N.-M. Rouska, B. Sedlak, V. Casamayor Pujol and S. Dustdar</div><div class="venue">Conference on Artificial Life (ALIFE) · Oral presentation</div></div></section>
+<section class="pub"><time>2026</time><div><a href="https://doi.org/10.1145/3820355.3820395">Composable Autonomic Offerings for Decentralized Service Provisioning in the Computing Continuum</a><div class="authors">I. Magrans de Abril, B. Sedlak, V. Casamayor-Pujol and S. Dustdar</div><div class="venue">ACM ApPLIED workshop at PODC · Invited paper</div></div></section>
+<section class="pub"><time>2026</time><div><strong>Dynamic Bayesian Networks for Active Inference Agents at the Edge</strong><div class="authors">N.-M. Rouska, B. Sedlak, I. Magrans de Abril, S. Dustdar and V. Casamayor Pujol</div><div class="venue">International Workshop on Active Inference (IWAI) · Poster and spotlight</div></div></section>
+<h4>Preprint</h4>
+<section class="pub"><time>2026</time><div><a href="https://arxiv.org/abs/2607.04710">Integrated Altruistic and Fairness Preference Induces Advanced Mutual Cooperation in Sequential Social Dilemmas</a><div class="authors">Y. Wei, Y. Ogura, Y. Ohmura, I. Magrans de Abril, H. Kanazawa and Y. Kuniyoshi</div><div class="venue">arXiv:2607.04710</div></div></section>
+</div></article>
+<article id="p6"><header><span>Ildefons Magrans de Abril</span><span>Selected publications &nbsp; / &nbsp; 2 of 2</span></header><footer><span>Ildefons Magrans de Abril &nbsp; / &nbsp; December 2026</span><span>06 &nbsp; / &nbsp; 06</span></footer><div class="content">
+<h2>Learning, markets and scientific computing</h2>
+<h4>Machine learning and computational neuroscience</h4>
+<section class="pub"><time>2018</time><div><a href="https://doi.org/10.1016/j.neunet.2018.02.016">Connectivity Inference from Neural Recording Data: Challenges, Mathematical Bases and Research Directions</a><div class="authors">I. Magrans, J. Yoshimoto and K. Doya</div><div class="venue">Neural Networks 102, 120–137</div></div></section>
+<section class="pub"><time>2018</time><div><a href="https://doi.org/10.1109/IJCNN.2018.8489075">Curiosity-Driven Reinforcement Learning with Homeostatic Regulation</a><div class="authors">I. Magrans de Abril and R. Kanai</div><div class="venue">International Joint Conference on Neural Networks (IJCNN)</div></div></section>
+<section class="pub"><time>2017</time><div><strong>Intrinsically-Motivated Reinforcement Learning for Control with Continuous Actions</strong><div class="authors">I. Magrans de Abril and R. Kanai</div><div class="venue">International Conference on Intelligent Informatics and BioMedical Sciences</div></div></section>
+<section class="pub"><time>2015</time><div><a href="https://proceedings.mlr.press/v46/abril15.html">Supervised Neural Network Structure Recovery</a><div class="authors">I. Magrans de Abril and A. Nowé</div><div class="venue">Neural Connectomics Workshop at ECML 2014 · PMLR 46, 37–44</div></div></section>
+<section class="pub"><time>2014</time><div><a href="https://doi.org/10.1587/transinf.E97.D.1677">Tree-Based Ensemble Multi-Task Learning Method for Classification and Regression</a><div class="authors">J. Simm, I. Magrans de Abril and M. Sugiyama</div><div class="venue">IEICE Transactions on Information and Systems E97-D(6)</div></div></section>
+<h4>Market forecasting and energy systems</h4>
+<section class="pub"><time>2014</time><div><a href="https://doi.org/10.1109/EEM.2014.6861213">NRGcoin: Virtual Currency for Trading of Renewable Energy in Smart Grids</a><div class="authors">M. Mihaylov, S. Jurado, N. Avellana, K. Van Moffaert, I. Magrans de Abril and A. Nowé</div><div class="venue">11th International Conference on the European Energy Market (EEM)</div></div></section>
+<section class="pub"><time>2013</time><div><a href="https://doi.org/10.1587/transinf.E96.D.742">Winning the Kaggle Algorithmic Trading Challenge with the Composition of Many Models and Feature Engineering</a><div class="authors">I. Magrans de Abril and M. Sugiyama</div><div class="venue">IEICE Transactions on Information and Systems E96-D(3), 742–745</div></div></section>
+<h4>Enterprise software and experimental infrastructure</h4>
+<section class="pub"><time>2010</time><div><strong>Managing On-Demand Business Applications with Hierarchical Service Level Agreements</strong><div class="authors">W. Theilmann, U. Winkler, J. Happe and I. Magrans de Abril</div><div class="venue">Future Internet Symposium · Springer</div></div></section>
+<section class="pub"><time>2006</time><div><a href="https://doi.org/10.1109/TNS.2006.872631">Conceptual Design of the CMS Trigger Supervisor</a><div class="authors">I. Magrans de Abril, C.-E. Wulz and J. Varela</div><div class="venue">IEEE Transactions on Nuclear Science 53(2), 474–483</div></div></section>
+<section class="pub"><time>2004</time><div><strong>Uniform Management of Data Acquisition Devices with XML</strong><div class="authors">J. Gutleber, I. Magrans de Abril, M. Nafría and L. Orsini</div><div class="venue">IEEE Transactions on Nuclear Science 51(3)</div></div></section>
+</div></article></body></html>
