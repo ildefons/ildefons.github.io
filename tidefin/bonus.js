@@ -3,23 +3,24 @@
  if(!dialog.showModal)return;
  const start=$('#startGame'),prize=$('.prize'),pad=$('#pearlGame .pad'),msg=$('#gameMsg'),pause=$('#pauseGame');
  const canvas=$('#pearlGame canvas'),ctx=canvas.getContext('2d');
- const links=[...document.querySelectorAll('a[data-goatcounter-click="profile/google-scholar"]')];
- const scholar=links[0].href, key='tidefin-moon-pearl-1';
- const gates=links.map((a,i)=>{
-  const gate=document.createElement('a');
-  gate.href='#pearlGame';gate.textContent=i?'Google Scholar (unlock with Tidefin)':'Full list · Play Tidefin';
-  gate.addEventListener('click',e=>{e.preventDefault();openGame()});
-  a.replaceWith(gate);return gate
- });
+ const gates=document.querySelectorAll('.scholar-gate');
+ function playFirst(e){e.preventDefault();openGame()}
+ gates.forEach(a=>a.addEventListener('click',playFirst));
  let won=false,game,loading,active=false,paused=false,frame=0,last,elapsed,stage;
  const held=new Set();
  const track=name=>{try{window.goatcounter?.count({path:'tidefin/'+name,title:'Tidefin '+name,event:true})}catch{}};
  function unlock(){
+  if(won)return;
+  const scholar='https://scholar.google.com/citations?user=VtUn5EkAAAAJ';
   won=true;prize.href=scholar;prize.hidden=false;
-  gates.forEach((g,i)=>g.replaceWith(links[i]));
+  gates.forEach(a=>{
+   a.removeEventListener('click',playFirst);
+   a.removeAttribute('aria-haspopup');a.classList.remove('scholar-gate');
+   a.href=scholar;a.textContent='Google Scholar';
+   a.dataset.goatcounterClick='profile/google-scholar'
+  });
   bonus.title='Moon Pearl earned · Open publications or replay';bonus.setAttribute('aria-label',bonus.title);
  }
- try{if(localStorage.getItem(key)==='won')unlock()}catch{}
  function script(name){
   return new Promise((ok,fail)=>{
    const el=document.createElement('script');el.src='tidefin/'+name+'.js?v=051';
@@ -41,8 +42,7 @@
  }
  function fail(){
   stop();loading=null;game=null;canvas.hidden=true;start.hidden=true;
-  msg.textContent='Game unavailable. You can still browse the publications.';
-  prize.href=scholar;prize.hidden=false
+  msg.textContent='Tidefin could not load. Close this window and try again.';
  }
  async function openGame(){
   dialog.showModal();stop();canvas.hidden=false;
@@ -71,7 +71,7 @@
      stage=phase;
      if(phase===7||phase===5){
       if(phase===7){
-       unlock();try{localStorage.setItem(key,'won')}catch{}
+       unlock();
        track('win');msg.textContent='“Very well. You may review his credentials.” The complete publication list is yours.'
       }else msg.textContent='Lost at sea. Try again and hold Fire to keep shooting.';
       stop();start.textContent='Play again';(phase===7?prize:start).focus();break
