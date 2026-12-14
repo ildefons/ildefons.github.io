@@ -11,7 +11,7 @@
  const track=name=>{try{window.goatcounter?.count({path:'tidefin/'+name,title:'Tidefin '+name,event:true})}catch{}};
  function unlock(){
   if(won)return;
-  const scholar='https://scholar.google.com/citations?user=VtUn5EkAAAAJ';
+  const scholar='https://scholar.google.com/citations?hl=en&user=VtUn5EkAAAAJ&view_op=list_works&sortby=pubdate';
   won=true;prize.href=scholar;prize.hidden=false;
   gates.forEach(a=>{
    a.removeEventListener('click',playFirst);
