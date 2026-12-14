@@ -1,0 +1,31 @@
+#pearlBonus{position:fixed;right:clamp(12px,calc(25vw - 210px),70px);bottom:8vh;z-index:9;border:0;background:transparent;padding:0;width:88px;height:80px;color:#073745;cursor:pointer;animation:flight 11s ease-in-out infinite alternate}
+#pearlBonus svg{width:100%;display:block;filter:drop-shadow(0 3px 3px #102f472e)}
+#pearlBonus span{font:bold 11px/1 monospace;letter-spacing:1px;color:#fff;background:#10374b;padding:4px 8px;border-radius:4px}
+#pearlBonus:hover,#pearlBonus:focus-visible{animation-play-state:paused}
+@keyframes flight{0%{transform:translate(0,0)}45%{transform:translate(-9px,-15vh)}100%{transform:translate(2px,-51vh)}}
+#pearlGame{padding:0;border:1px solid #49828b;border-radius:16px;background:#080d22;color:#eef8fc;width:min(94vw,590px);max-height:96dvh;box-shadow:0 24px 80px #06183255;overscroll-behavior:contain}
+#pearlGame::backdrop{background:#041526c7}
+#pearlGame .gbar,#pearlGame .pad{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;gap:8px}
+#pearlGame .gbar{font:700 14px monospace;letter-spacing:1px;color:#8ce4df;border-bottom:1px solid #254052}
+#pearlGame button,#pearlGame .prize{font:700 15px/1.1 Arial,sans-serif;cursor:pointer;background:#1a334e;color:white;border:1px solid #395775;border-radius:8px;padding:12px;min-height:44px;text-decoration:none}
+#pearlGame button:hover,#pearlGame button:active{background:#315277}
+#pearlGame .prize,#pearlGame #startGame{background:#b8efe1;color:#09273d;display:inline-block}
+#pearlGame [hidden]{display:none!important}
+#pearlGame canvas{display:block;margin:auto;width:min(100%,calc((96dvh - 218px)*1.33333));min-width:min(100%,258px);height:auto;image-rendering:pixelated}
+#pearlGame .inner{text-align:center;padding:12px 18px 18px;border-top:1px solid #254052}
+#gameMsg{font:16px/1.4 Arial,sans-serif;margin:0 auto 12px;max-width:49ch}
+#pearlGame .pad{padding:0;touch-action:none;user-select:none;-webkit-user-select:none}
+#pearlGame .pad button{flex:1;touch-action:none}
+#pearlGame #fire{background:#ffdf72;color:#242337}
+#pearlGame .actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#pearlGame a:focus-visible,#pearlGame button:focus-visible,#pearlBonus:focus-visible{outline:3px solid #31b6cc;outline-offset:2px}
+html:has(#pearlGame[open]){overflow:hidden}
+@media(max-width:1020px){#pearlBonus{right:10px;width:62px;height:62px;bottom:18px;animation-name:bob}#pearlBonus span{font-size:10px}}
+@keyframes bob{50%{transform:translateY(-13px)}}
+@media(prefers-reduced-motion:reduce){#pearlBonus{animation:none}}
+@media print{#pearlGame,#pearlBonus{display:none!important}}
+@media screen and (max-width:1020px){
+ #pearlBonus{position:absolute;top:76px;bottom:auto;right:max(15px,calc(50vw - 410px))}
+ #p1 header{padding-right:72px;min-height:56px}
+ #pearlGame .pad button{padding:10px 4px;font-size:14px;min-height:50px}
+}
