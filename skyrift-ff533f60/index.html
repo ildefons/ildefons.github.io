@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>SkyRift · Breakaway | MSX1</title>
+<meta name="description" content="Fly SkyRift, a 16 KB MSX1 shooter by Ildefons Magrans de Abril. Play with keyboard or touch.">
+<meta property="og:title" content="SkyRift · Breakaway">
+<meta property="og:description" content="A 16 KB MSX1 cartridge running in your browser. Dodge the dive bombers and take down the flagship.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ildefons.github.io/skyrift-ff533f60/">
+<meta property="og:image" content="https://ildefons.github.io/skyrift-ff533f60/flight.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ildefons.github.io/skyrift-ff533f60/flight.png">
+<meta name="twitter:image:alt" content="SkyRift pixel aircraft flying over a blue river below a formation of enemy planes">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e9f1ff;background:radial-gradient(ellipse at 50% 30%,#16234e,transparent 65%),#060916;min-height:100svh;display:grid;place-items:center;font:14px system-ui,sans-serif}
+main{width:min(94vw,80svh,768px);padding:14px 0}
+header,footer,.bar,.mobile{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{margin-bottom:14px}h1{font:bold italic 26px monospace;letter-spacing:1px;margin:0;display:flex;align-items:center;gap:10px}svg{width:26px;fill:#53f0ee}
+small,footer,button{font: bold 12px monospace;letter-spacing:1px}small{color:#67e7ef}
+canvas{display:block;width:100%;image-rendering:pixelated;background:#000;aspect-ratio:4/3;cursor:pointer;touch-action:none}
+.screen{border:3px solid #292f4d;box-shadow:0 12px 38px #0006;position:relative}
+.bar{margin:14px 0}button{background:#15213c;color:white;border:1px solid #354970;padding:12px;border-radius:6px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+button:hover,button:focus-visible{border-color:#52edf0}button:active,.on{transform:translateY(2px);background:#394e83}
+#play{background:#ffdf72;color:#13162c;flex:1;font-size:14px;border:0}footer{color:#a7b3d2;font-size:11px;letter-spacing:0;margin-top:18px}a{color:inherit;text-underline-offset:3px}
+#hint{color:#bbc6de;line-height:1.75;text-align:center;margin:0}kbd{color:white;font-weight:bold}
+.mobile{display:none}#shade{position:absolute;inset:0;background:#050924c9;place-items:center;pointer-events:none;letter-spacing:3px;font:bold 20px monospace}#shade:not([hidden]){display:grid}
+@media(pointer:coarse),(max-width:620px){
+main{width:min(94vw,calc((100svh - 265px)*1.333),680px);min-width:min(94vw,300px)}#hint{display:none}
+.mobile{display:flex;justify-content:space-around}#stick{width:124px;height:124px;font-size:23px;border-radius:50%;line-height:1.35;padding:0;white-space:pre;color:#a6e9ff}
+#fire,#bomb{border-radius:50%;width:82px;height:82px;background:#ff7966;color:#11152b;font-size:16px;border:0;box-shadow:0 5px #a33d48}
+#bomb{background:#55e9e9;box-shadow:0 5px #267e97;width:65px;height:65px;font-size:13px}
+h1{font-size:21px}small{font-size:10px}button{padding:10px}header{margin-bottom:9px}}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:590px){
+main{width:min(62vw,110svh);min-width:0;padding:0}header,footer,#hint{display:none}.bar{margin:5px 0}.mobile{display:block}#stick,#fire,#bomb{position:fixed;top:38%}#stick{left:1%}#fire{right:3%}#bomb{right:5%;top:12%}}
+</style></head>
+<body><main>
+<header><h1><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 0h2v3h1v2h2v1h2v1h2v3h-3V9h-3v3h2v2h-2v-1H6v1H4v-2h2V9H3v1H0V7h2V6h2V5h2V3h1Z"/></svg>SKYRIFT</h1><small>MSX1 · 16 KB · v0.5</small></header>
+<div class="screen"><canvas width="256" height="192" aria-label="SkyRift arcade game"></canvas><div id="shade" hidden>PAUSED</div></div>
+<div class="bar"><button id="play" disabled>LOADING…</button><button id="sound">SOUND ON</button><button id="reset">RESET</button></div>
+<p id="hint"><kbd>↑ ↓ ← →</kbd> Fly &nbsp; · &nbsp; <kbd>Space</kbd> Fire &nbsp; · &nbsp; <kbd>M</kbd> Bomb &nbsp; · &nbsp; <kbd>P</kbd> Pause</p>
+<div class="mobile"><button id="stick" aria-label="Slide to steer">▲
+◀  ✦  ▶
+▼</button><button id="bomb">BOMB</button><button id="fire">FIRE</button></div>
+<footer><span>Ildefons Magrans de Abril</span><a href="SkyRift-v05.rom" download>Download ROM ↓</a></footer>
+</main><script src="../tidefin/z80.js"></script><script src="game.js"></script></body></html>
