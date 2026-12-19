@@ -12,6 +12,7 @@ class Sky {
  case 152:v[ptr++&16383]=x;break;
  case 153:if(latch===null){latch=x;break}
  if(x===130)this.base=(latch&15)*1024;
+ if(x===128)this.ending=!!(latch&2);
  if(x<128)ptr=((x&63)<<8)+latch;latch=null;
  }}});
  // Correct indexed store operands in the site's z80js build.
@@ -27,11 +28,14 @@ class Sky {
  this.pal=Uint32Array.from('000000 060913 21c842 5edc78 555bea 7d86fc d4524d 42ebf5 fc5554 ff8978 d4c154 ffe379 21b03b d660c3 cccccc ffffff'.split(' '),hex=>new Uint32Array(new Uint8Array([...hex.match(/../g).map(s=>parseInt(s,16)),255]).buffer)[0]);
  }
  step(keys=0,special=0){
- if(this.cpu.pc===0x4258)this.cpu.execute();this.keys=keys;this.special=special;
+ const previous=this.cpu.pc;
+ this.keys=keys;this.special=special;
+ if(previous===0x4258||previous===0x5671)this.cpu.execute();
  const c=this.cpu;
  for(let n=0;n<200000;n++){
- if(c.pc===0x4355){c.pc++;c.r1.a=128}
- if(c.pc===0x4258)return;
+ // The SCREEN 2 finale has its own vertical blank wait and frame loop.
+ if(c.pc===0x4355||c.pc===0x565c){c.pc++;c.r1.a=128}
+ if(c.pc===0x4258||c.pc===0x5671)return;
  c.execute();
  }
  throw Error('Frame stalled '+c.pc.toString(16))
@@ -39,7 +43,10 @@ class Sky {
  draw(ctx){
  const p=this.pix,c=this.pal,v=this.v;
  for(let y=0;y<192;y++)for(let x=0;x<256;x+=8){
- const t=v[this.base+32*(y>>3)+(x>>3)],color=v[8192+(t>>3)],bits=v[t*8+(y&7)];
+ const t=v[this.base+32*(y>>3)+(x>>3)];
+ // SCREEN 2 divides the display into three 64-line pattern banks.
+ const addr=(this.ending?(y>>6)*2048:0)+t*8+(y&7);
+ const color=v[8192+(this.ending?addr:t>>3)],bits=v[addr];
  for(let j=0;j<8;j++)p[y*256+x+j]=c[bits&(128>>j)?color>>4:color&15]
  }
  let end=0x3b00;
@@ -77,8 +84,9 @@ function mix(){
  });
 }
 function clearKeys(){held.clear();touchFire=false;fire=bomb=stick=0}
+function ready(){return game.ending && game.mem[0xc0e3]===1}
 function status(){
- play.textContent=paused?'▶ RESUME':game.mem[0xc003]===1?'Ⅱ PAUSE':game.mem[0xc003]===2?'▶ PLAY AGAIN':'▶ START';
+ play.textContent=paused?'▶ RESUME':ready()?'▶ TITLE SCREEN':game.mem[0xc003]===1?'Ⅱ PAUSE':game.mem[0xc003]===2?'▶ PLAY AGAIN':'▶ START';
  shade.hidden=!paused;
 }
 function reset(){
@@ -93,12 +101,12 @@ function pause(){
 }
 function launch(){
  if(!game)return;
- unlock();if(paused||game.mem[0xc003]===1)pause();else fire=4
+ unlock();if(paused||(!ready()&&game.mem[0xc003]===1))pause();else fire=4
 }
 play.onclick=launch;
 el('reset').onclick=reset;
 el('sound').onclick=()=>{muted=!muted;if(!muted)unlock();el('sound').textContent=muted?'SOUND OFF':'SOUND ON';mix()};
-screenCanvas.onclick=()=>{if(paused||game?.mem[0xc003]!==1)launch()};
+screenCanvas.onclick=()=>{if(paused||game?.mem[0xc003]!==1||ready())launch()};
 const map={ArrowLeft:16,ArrowRight:128,ArrowUp:32,ArrowDown:64,Space:1,KeyM:0,KeyP:0};
 addEventListener('keydown',e=>{
  if(!(e.code in map)||!game)return;
@@ -131,12 +139,12 @@ function frame(now){
  elapsed+=Math.min(80,now-last);last=now;
  if(!paused&&elapsed>=20){
   let keys=stick|(touchFire?1:0);for(const k of held)keys|=map[k];
-  const old=game.mem[0xc003];
+  const old=game.mem[0xc003],wasReady=ready();
   while(elapsed>=20){
    game.step(keys|(fire>0?1:0),bomb>0?4:0);
    if(fire)fire--;if(bomb)bomb--;elapsed-=20
   }
-  game.draw(ctx);mix();if(old!==game.mem[0xc003])status()
+  game.draw(ctx);mix();if(old!==game.mem[0xc003]||wasReady!==ready())status()
  }
  if(paused)elapsed=0;
  requestAnimationFrame(frame)
