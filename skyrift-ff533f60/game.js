@@ -149,7 +149,7 @@ function frame(now){
  if(paused)elapsed=0;
  requestAnimationFrame(frame)
 }
-fetch('SkyRift-v05.rom?v=credit1').then(r=>r.arrayBuffer()).then(buf=>{
+fetch('SkyRift-v051.rom').then(r=>r.arrayBuffer()).then(buf=>{
  if(buf.byteLength!==16384||!window.Z80)throw Error();
  rom=new Uint8Array(buf);reset();play.disabled=false;requestAnimationFrame(frame)
 }).catch(()=>{play.textContent='RELOAD TO RETRY';play.disabled=false;play.onclick=()=>location.reload()});
