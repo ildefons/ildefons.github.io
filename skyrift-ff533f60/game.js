@@ -30,12 +30,12 @@ class Sky {
  step(keys=0,special=0){
  const previous=this.cpu.pc;
  this.keys=keys;this.special=special;
- if(previous===0x4258||previous===0x5671)this.cpu.execute();
+ if(previous===0x4258||previous===0x5671||previous===0x9401)this.cpu.execute();
  const c=this.cpu;
  for(let n=0;n<200000;n++){
  // The SCREEN 2 finale has its own vertical blank wait and frame loop.
- if(c.pc===0x4355||c.pc===0x565c){c.pc++;c.r1.a=128}
- if(c.pc===0x4258||c.pc===0x5671)return;
+ if(c.pc===0x4355||c.pc===0x565c||c.pc===0x93fd){c.pc++;c.r1.a=128}
+ if(c.pc===0x4258||c.pc===0x5671||c.pc===0x9401)return;
  c.execute();
  }
  throw Error('Frame stalled '+c.pc.toString(16))
@@ -86,7 +86,7 @@ function mix(){
 function clearKeys(){held.clear();touchFire=false;fire=bomb=stick=0}
 function ready(){return game.ending && game.mem[0xc0e3]===1}
 function status(){
- play.textContent=paused?'▶ RESUME':ready()?'▶ TITLE SCREEN':game.mem[0xc003]===1?'Ⅱ PAUSE':game.mem[0xc003]===2?'▶ PLAY AGAIN':'▶ START';
+ play.textContent=paused?'▶ RESUME':ready()?'▶ TITLE SCREEN':game.mem[0xc003]===3?'▶ SKIP INTRO':game.mem[0xc003]===1?'Ⅱ PAUSE':game.mem[0xc003]===2?'▶ PLAY AGAIN':'▶ START';
  shade.hidden=!paused;
 }
 function reset(){
@@ -151,7 +151,7 @@ function frame(now){
  if(paused)elapsed=0;
  requestAnimationFrame(frame)
 }
-fetch('SkyRift-v08.rom').then(r=>r.arrayBuffer()).then(buf=>{
+fetch('SkyRift-v09.rom').then(r=>r.arrayBuffer()).then(buf=>{
  if(buf.byteLength!==32768||!window.Z80)throw Error();
  rom=new Uint8Array(buf);reset();play.disabled=false;requestAnimationFrame(frame)
 }).catch(()=>{play.textContent='RELOAD TO RETRY';play.disabled=false;play.onclick=()=>location.reload()});
