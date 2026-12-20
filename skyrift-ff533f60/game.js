@@ -141,7 +141,9 @@ function frame(now){
   let keys=stick|(touchFire?1:0);for(const k of held)keys|=map[k];
   const old=game.mem[0xc003],wasReady=ready();
   while(elapsed>=20){
+   const closing=game.ending;
    game.step(keys|(fire>0?1:0),bomb>0?4:0);
+   if(closing&&!game.ending){clearKeys();keys=0}
    if(fire)fire--;if(bomb)bomb--;elapsed-=20
   }
   game.draw(ctx);mix();if(old!==game.mem[0xc003]||wasReady!==ready())status()
@@ -149,7 +151,7 @@ function frame(now){
  if(paused)elapsed=0;
  requestAnimationFrame(frame)
 }
-fetch('SkyRift-v06.rom').then(r=>r.arrayBuffer()).then(buf=>{
- if(buf.byteLength!==16384||!window.Z80)throw Error();
+fetch('SkyRift-v07.rom').then(r=>r.arrayBuffer()).then(buf=>{
+ if(buf.byteLength!==32768||!window.Z80)throw Error();
  rom=new Uint8Array(buf);reset();play.disabled=false;requestAnimationFrame(frame)
 }).catch(()=>{play.textContent='RELOAD TO RETRY';play.disabled=false;play.onclick=()=>location.reload()});
