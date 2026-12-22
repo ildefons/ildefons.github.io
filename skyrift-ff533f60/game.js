@@ -135,14 +135,20 @@ for(const id of ['stick','fire','bomb','rage']){
  b.onlostpointercapture=()=>{b.classList.remove('on');if(id==='stick')stick=0;if(id==='fire')touchFire=false};
  b.oncontextmenu=e=>e.preventDefault()
 }
+function gameEvent(name){
+ try { window.goatcounter?.count?.({path:'skyrift/'+name,title:'SkyRift '+name,event:true}) }
+ catch {} // Analytics failures must never stop the game loop.
+}
 function frame(now){
  elapsed+=Math.min(80,now-last);last=now;
  if(!paused&&elapsed>=20){
   let keys=stick|(touchFire?1:0);for(const k of held)keys|=map[k];
   const old=game.mem[0xc003],wasReady=ready();
   while(elapsed>=20){
-   const closing=game.ending;
+   const closing=game.ending,playing=game.mem[0xc003]===1,finished=ready();
    game.step(keys|(fire>0?1:0),(bomb>0?4:0)|(rage>0?128:0));
+   if(!playing&&game.mem[0xc003]===1)gameEvent('start');
+   if(!finished&&ready())gameEvent('complete');
    if(closing&&!game.ending){clearKeys();keys=0}
    if(fire)fire--;if(bomb)bomb--;if(rage)rage--;elapsed-=20
   }
