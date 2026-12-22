@@ -61,7 +61,7 @@ class Sky {
 }
 const el=id=>document.getElementById(id),screenCanvas=document.querySelector('canvas'),ctx=screenCanvas.getContext('2d');
 const play=el('play'),shade=el('shade');
-let game,rom,paused=false,muted=false,audio,voices=[],last=0,elapsed=0,fire=0,bomb=0,stick=0,touchFire=false;
+let game,rom,paused=false,muted=false,audio,voices=[],last=0,elapsed=0,fire=0,bomb=0,rage=0,stick=0,touchFire=false;
 const held=new Set();
 function unlock(){
  if(muted||!window.AudioContext)return;
@@ -83,7 +83,7 @@ function mix(){
   gain.gain.setTargetAtTime(muted||paused||!v||f>16000||(r[7]&(1<<i))?0:.044*Math.pow(.73,15-v),audio.currentTime,.003)
  });
 }
-function clearKeys(){held.clear();touchFire=false;fire=bomb=stick=0}
+function clearKeys(){held.clear();touchFire=false;fire=bomb=rage=stick=0}
 function ready(){return game.ending && game.mem[0xc0e3]===1}
 function status(){
  play.textContent=paused?'▶ RESUME':ready()?'▶ TITLE SCREEN':game.mem[0xc003]===3?'▶ SKIP INTRO':game.mem[0xc003]===1?'Ⅱ PAUSE':game.mem[0xc003]===2?'▶ PLAY AGAIN':'▶ START';
@@ -107,19 +107,19 @@ play.onclick=launch;
 el('reset').onclick=reset;
 el('sound').onclick=()=>{muted=!muted;if(!muted)unlock();el('sound').textContent=muted?'SOUND OFF':'SOUND ON';mix()};
 screenCanvas.onclick=()=>{if(paused||game?.mem[0xc003]!==1||ready())launch()};
-const map={ArrowLeft:16,ArrowRight:128,ArrowUp:32,ArrowDown:64,Space:1,KeyM:0,KeyP:0};
+const map={ArrowLeft:16,ArrowRight:128,ArrowUp:32,ArrowDown:64,Space:1,KeyR:0,KeyM:0,KeyP:0};
 addEventListener('keydown',e=>{
  if(!(e.code in map)||!game)return;
  e.preventDefault();if(e.repeat)return;
  unlock();if(e.code==='KeyP'){pause();return}
  if(paused&&e.code==='Space')pause();
- held.add(e.code);if(e.code==='Space')fire=3;if(e.code==='KeyM')bomb=3
+ held.add(e.code);if(e.code==='Space')fire=3;if(e.code==='KeyM')bomb=3;if(e.code==='KeyR')rage=3
 });
 addEventListener('keyup',e=>held.delete(e.code));
 function unfocus(){clearKeys();if(!paused)pause()}
 addEventListener('blur',unfocus);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)unfocus()});
-for(const id of ['stick','fire','bomb']){
+for(const id of ['stick','fire','bomb','rage']){
  const b=el(id);
  function move(e){
   if(id!=='stick'||!b.hasPointerCapture(e.pointerId))return;
@@ -129,7 +129,7 @@ for(const id of ['stick','fire','bomb']){
  b.onpointerdown=e=>{
   e.preventDefault();unlock();b.setPointerCapture(e.pointerId);b.classList.add('on');
   if(id==='fire'){if(paused)pause();touchFire=true;fire=4}
-  if(id==='bomb')bomb=4;move(e)
+  if(id==='bomb')bomb=4;if(id==="rage")rage=4;move(e)
  };
  b.onpointermove=move;
  b.onlostpointercapture=()=>{b.classList.remove('on');if(id==='stick')stick=0;if(id==='fire')touchFire=false};
@@ -142,16 +142,16 @@ function frame(now){
   const old=game.mem[0xc003],wasReady=ready();
   while(elapsed>=20){
    const closing=game.ending;
-   game.step(keys|(fire>0?1:0),bomb>0?4:0);
+   game.step(keys|(fire>0?1:0),(bomb>0?4:0)|(rage>0?128:0));
    if(closing&&!game.ending){clearKeys();keys=0}
-   if(fire)fire--;if(bomb)bomb--;elapsed-=20
+   if(fire)fire--;if(bomb)bomb--;if(rage)rage--;elapsed-=20
   }
   game.draw(ctx);mix();if(old!==game.mem[0xc003]||wasReady!==ready())status()
  }
  if(paused)elapsed=0;
  requestAnimationFrame(frame)
 }
-fetch('SkyRift-v091.rom').then(r=>r.arrayBuffer()).then(buf=>{
+fetch('SkyRift-v094.rom').then(r=>r.arrayBuffer()).then(buf=>{
  if(buf.byteLength!==32768||!window.Z80)throw Error();
  rom=new Uint8Array(buf);reset();play.disabled=false;requestAnimationFrame(frame)
 }).catch(()=>{play.textContent='RELOAD TO RETRY';play.disabled=false;play.onclick=()=>location.reload()});
