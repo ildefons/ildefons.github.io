@@ -1,7 +1,8 @@
 class Sky {
  constructor(rom){
  const m=this.mem=new Uint8Array(65536),v=this.v=new Uint8Array(16384),p=this.psg=new Uint8Array(16);
- m.set(rom,16384);m[43]=128;
+ // Flat 48K cartridge. The web player already maps all three ROM pages.
+ m.set(rom);m[0xc9d0]=128; // 50 Hz BIOS flag saved by cartridge startup
  let latch=null,ptr=0,row=0,reg=0;
  const cpu=this.cpu=new Z80({read8:a=>m[a&65535],write8:(a,x)=>m[a&65535]=x},{
  read:q=>{switch(q&255){case 153:latch=null;return 128;case 170:return row;case 169:return 255^(row===8?this.keys:row===4?this.special:0);default:return 255}},
@@ -22,7 +23,7 @@ class Sky {
  this.write8(this.r1[idx]+off,r==='n'?this.read8(this.pc++):this.r1[r]);
  }}
  cpu.read8=a=>m[a&65535];cpu.write8=(a,x)=>m[a&65535]=x;
- cpu.pc=16400;
+ cpu.pc=0x8144;
  this.image=new ImageData(256,192);
  this.pix=new Uint32Array(this.image.data.buffer);
  this.pal=Uint32Array.from('000000 060913 21c842 5edc78 555bea 7d86fc d4524d 42ebf5 fc5554 ff8978 d4c154 ffe379 21b03b d660c3 cccccc ffffff'.split(' '),hex=>new Uint32Array(new Uint8Array([...hex.match(/../g).map(s=>parseInt(s,16)),255]).buffer)[0]);
@@ -34,6 +35,8 @@ class Sky {
  const c=this.cpu;
  for(let n=0;n<200000;n++){
  // The SCREEN 2 finale has its own vertical blank wait and frame loop.
+ // The sector transition has a separate vertical blank wait (IN, EI, HALT).
+ if(c.pc===0x0885){c.pc=0x0889;c.r1.a=128;return}
  if(c.pc===0x4355||c.pc===0x565c||c.pc===0x93fd){c.pc++;c.r1.a=128}
  if(c.pc===0x4258||c.pc===0x5671||c.pc===0x9401)return;
  c.execute();
@@ -157,7 +160,7 @@ function frame(now){
  if(paused)elapsed=0;
  requestAnimationFrame(frame)
 }
-fetch('SkyRift-v094.rom').then(r=>r.arrayBuffer()).then(buf=>{
- if(buf.byteLength!==32768||!window.Z80)throw Error();
+fetch('SkyRift-v099.rom').then(r=>r.arrayBuffer()).then(buf=>{
+ if(buf.byteLength!==49152||!window.Z80)throw Error();
  rom=new Uint8Array(buf);reset();play.disabled=false;requestAnimationFrame(frame)
 }).catch(()=>{play.textContent='RELOAD TO RETRY';play.disabled=false;play.onclick=()=>location.reload()});

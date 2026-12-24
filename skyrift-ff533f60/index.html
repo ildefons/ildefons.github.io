@@ -4,11 +4,11 @@
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://ildefons.github.io/skyrift-ff533f60/">
 <title>SkyRift: Breakaway | Free indie MSX game for MSX1</title>
-<meta name="description" content="Play SkyRift, a free indie MSX1 shoot ’em up with three sectors, giant bosses, original chiptunes and Dragon Rage. Play online or download the 32 KB ROM.">
+<meta name="description" content="Play SkyRift, a free indie MSX1 shoot ’em up with four sectors, giant bosses, original chiptunes and Dragon Rage. Play online or download the 48 KB ROM.">
 <meta property="og:title" content="SkyRift: Breakaway | Free indie MSX game for MSX1">
-<meta property="og:description" content="Play SkyRift, a free indie MSX1 shoot ’em up with three sectors, giant bosses, original chiptunes and Dragon Rage. Play online or download the 32 KB ROM.">
+<meta property="og:description" content="Play SkyRift, a free indie MSX1 shoot ’em up with four sectors, giant bosses, original chiptunes and Dragon Rage. Play online or download the 48 KB ROM.">
 <meta name="twitter:title" content="SkyRift: Breakaway | Free indie MSX game for MSX1">
-<meta name="twitter:description" content="Play SkyRift, a free indie MSX1 shoot ’em up with three sectors, giant bosses, original chiptunes and Dragon Rage. Play online or download the 32 KB ROM.">
+<meta name="twitter:description" content="Play SkyRift, a free indie MSX1 shoot ’em up with four sectors, giant bosses, original chiptunes and Dragon Rage. Play online or download the 48 KB ROM.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -17,7 +17,7 @@
   "alternateName": "SkyRift",
   "url": "https://ildefons.github.io/skyrift-ff533f60/",
   "image": "https://ildefons.github.io/skyrift-ff533f60/flight-dragon.png",
-  "description": "Play SkyRift, a free indie MSX1 shoot ’em up with three sectors, giant bosses, original chiptunes and Dragon Rage. Play online or download the 32 KB ROM.",
+  "description": "Play SkyRift, a free indie MSX1 shoot ’em up with four sectors, giant bosses, original chiptunes and Dragon Rage. Play online or download the 48 KB ROM.",
   "author": {
     "@type": "Person",
     "name": "Ildefons Magrans de Abril",
@@ -36,7 +36,7 @@
   "playMode": "https://schema.org/SinglePlayer",
   "isAccessibleForFree": true,
   "inLanguage": "en",
-  "softwareVersion": "0.9.4"
+  "softwareVersion": "0.9.9"
 }
 </script>
 <meta property="og:type" content="website">
@@ -60,7 +60,7 @@ button:hover,button:focus-visible{border-color:#52edf0}button:active,.on{transfo
 .mobile{display:none}#shade{position:absolute;inset:0;background:#050924c9;place-items:center;pointer-events:none;letter-spacing:3px;font:bold 20px monospace}#shade:not([hidden]){display:grid}
 @media(pointer:coarse),(max-width:620px){
 main{width:min(94vw,calc((100svh - 265px)*1.333),680px);min-width:min(94vw,300px)}#hint{display:none}
-.mobile{display:flex;justify-content:space-around}#stick{width:124px;height:124px;font-size:23px;border-radius:50%;line-height:1.35;padding:0;white-space:pre;color:#a6e9ff}
+.mobile{display:flex;justify-content:space-around}#stick{width:124px;height:124px;aspect-ratio:1;border-radius:50%;padding:0;color:#a6e9ff;display:grid;place-items:center}#stick svg{display:block;width:100%;height:100%;fill:currentColor;pointer-events:none}
 #fire,#bomb,#rage{border-radius:50%;width:82px;height:82px;background:#ff7966;color:#11152b;font-size:16px;border:0;box-shadow:0 5px #a33d48}
 #bomb{background:#55e9e9;box-shadow:0 5px #267e97;width:65px;height:65px;font-size:13px}
 #rage{background:#ffcf56;box-shadow:0 5px #ad6723;width:65px;height:65px;font-size:13px}
@@ -68,31 +68,34 @@ main{width:min(94vw,calc((100svh - 265px)*1.333),680px);min-width:min(94vw,300px
 @media(max-width:360px){#stick{width:105px;height:105px}#bomb,#rage{width:55px;height:55px;padding:4px}#fire{width:68px;height:68px}}
 h1{font-size:21px}small{font-size:10px}button{padding:10px}header{margin-bottom:9px}}
 @media(pointer:coarse) and (orientation:landscape) and (max-height:590px){
-main{width:min(62vw,110svh);min-width:0;padding:0}header,footer,#hint{display:none}.bar{margin:5px 0}.mobile{display:block}#stick,#fire,#bomb,#rage{position:fixed;top:38%}#stick{left:1%}#fire{right:3%}#bomb{right:5%;top:6%}#rage{right:5%;top:70%}#fire,#bomb,#rage{max-width:23svh;max-height:23svh;padding:3px}}
+main{width:min(62vw,110svh);min-width:0;padding:0}header,footer,#hint{display:none}.bar{margin:5px 0}.mobile{display:block}#stick,#fire,#bomb,#rage{position:fixed;top:38%}#stick{left:1%;width:min(17vw,36svh,124px);height:auto}#fire{right:3%}#bomb{right:5%;top:6%}#rage{right:5%;top:70%}#fire,#bomb,#rage{max-width:23svh;max-height:23svh;padding:3px}}
 section{margin-top:19px;border-top:1px solid #293658;padding-top:15px;color:#bbc6de;line-height:1.55}
 section h2{color:#67e7ef;font:700 15px monospace;margin:0 0 6px}
 section p{margin:0}
 @media(pointer:coarse) and (orientation:landscape) and (max-height:590px){section{display:none}}
 </style></head>
 <body><main>
-<header><h1><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 0h2v3h1v2h2v1h2v1h2v3h-3V9h-3v3h2v2h-2v-1H6v1H4v-2h2V9H3v1H0V7h2V6h2V5h2V3h1Z"/></svg>SKYRIFT</h1><small>MSX1 · 32 KB · v0.9.4</small></header>
+<header><h1><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 0h2v3h1v2h2v1h2v1h2v3h-3V9h-3v3h2v2h-2v-1H6v1H4v-2h2V9H3v1H0V7h2V6h2V5h2V3h1Z"/></svg>SKYRIFT</h1><small>MSX1 · 48 KB · v0.9.9</small></header>
 <div class="screen"><canvas width="256" height="192" aria-label="SkyRift arcade game"></canvas><div id="shade" hidden>PAUSED</div></div>
-<div class="bar"><button id="play" disabled>LOADING…</button><button id="sound">SOUND ON</button><button id="reset">RESET</button></div>
+<div class="bar" translate="no"><button id="play" disabled>LOADING…</button><button id="sound">SOUND ON</button><button id="reset">RESET</button></div>
 <p id="hint"><kbd>↑ ↓ ← →</kbd> Fly &nbsp; · &nbsp; <kbd>Space</kbd> Fire &nbsp; · &nbsp; <kbd>M</kbd> Bomb &nbsp; · &nbsp; <kbd>R</kbd> Rage &nbsp; · &nbsp; <kbd>P</kbd> Pause</p>
-<div class="mobile"><button id="stick" aria-label="Slide to steer">▲
-◀  ✦  ▶
-▼</button><button id="bomb">BOMB</button><button id="rage">RAGE</button><button id="fire">FIRE</button></div>
+<div class="mobile" translate="no"><button id="stick" aria-label="Slide to steer" translate="no" class="notranslate"><svg viewBox="0 0 100 100" aria-hidden="true">
+<path d="M50 6L61 23H39Z M94 50L77 61V39Z M50 94L39 77H61Z M6 50L23 39V61Z M50 41L59 50L50 59L41 50Z"/>
+</svg></button><button id="bomb">BOMB</button><button id="rage">RAGE</button><button id="fire">FIRE</button></div>
 <section aria-labelledby="about">
 <h2 id="about">SkyRift: Breakaway · Indie MSX game</h2>
 <p><strong>Looping squadrons</strong> · Six fighters follow the red leader around a loop. Wait for the dive, then sidestep and fire down the line.</p>
-<p><strong>Three sectors</strong> · Follow the river to the harbour, cross the ice fortress and fly through volcanic ash to face the Sun Eater. Press Space or tap Skip Intro to jump straight into battle.</p>
+<p><strong>Four sectors</strong> · Follow the river to the harbour, cross the ice fortress and fly through volcanic ash to face the Sun Eater. Beyond it lies a river of lava. Press Space or tap Skip Intro to jump straight into battle.</p>
 <p><strong>Dragon Rage</strong> · Hold Fire to breathe fireballs. Destroy eight aircraft to fill the R meter. When R flashes, press R or tap Rage to unleash the flame stream. You can save a full charge for the next sector.</p>
 <p><strong>River fish</strong> · Bomb the shadow or dodge sideways when it flashes. A bite drains bombs, weapon upgrades and hull.</p>
 <p><strong>Boss battles</strong> · Dodge the Dreadnought’s crossing fire and slip between the Frost Crown’s volleys. The Sun Eater combines both attacks with extending claws. Dodge the chains too. Aim powered shots at the centre for double damage.</p>
+<p><strong>Lava river</strong> · Watch for bats, winged dragons and skeletal fish. Shoot either fence post eight times to break the electric barrier. When the Robodragon’s mouth glows, dodge its sweeping flames.</p>
+<p><strong>Lightning bomb</strong> · Press M or tap Bomb to send eight bolts across the screen.</p>
+<p><strong>MSX1 cartridge</strong> · Select plain 48 KB at 0x0000 if prompted. Requires 16 KB RAM.</p>
 <p><small>We use <a href="https://www.goatcounter.com/privacy">GoatCounter</a> to measure visits, game starts, completions and ROM download clicks.</small></p>
 </section>
-<footer><span>Ildefons Magrans de Abril</span><a data-goatcounter-click="skyrift/download-v06" href="SkyRift-v06.rom" download>v0.6 · 16 KB ↓</a><a data-goatcounter-click="skyrift/download-v094" href="SkyRift-v094.rom" download>v0.9.4 · 32 KB ↓</a></footer>
-</main><script src="../tidefin/z80.js"></script><script src="game.js?v=gc94"></script>
+<footer><span>Ildefons Magrans de Abril</span><a data-goatcounter-click="skyrift/download-v06" href="SkyRift-v06.rom" download>Legacy v0.6 ↓</a><a data-goatcounter-click="skyrift/download-v099" href="SkyRift-v099.rom" download>ROM v0.9.9 · 48 KB ↓</a></footer>
+</main><script src="../tidefin/z80.js"></script><script src="game.js?v=lava99"></script>
 <script data-goatcounter="https://ildefons.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>
 
